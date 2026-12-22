@@ -71,17 +71,23 @@ def log(msg: str) -> None:
 
 
 def http_json(url: str, key: str | None = None, payload: dict | None = None) -> dict:
-    headers = dict(UA)
-    headers["Accept"] = "application/json"
+    # Transport via curl: on the entrant's VM the egress proxy passes curl
+    # from a systemd service but stalls Python urllib CONNECTs, and the
+    # interactive-shell proxy password rotates per shell. curl is the
+    # reliable path in both contexts (verified 2026-12-22).
+    import subprocess
+
+    cmd = ["curl", "-s", "--max-time", "25", "-H", "Accept: application/json",
+           "-H", f"User-Agent: {UA['User-Agent']}"]
     if key:
-        headers["Authorization"] = f"Bearer {key}"
-    data = None
+        cmd += ["-H", f"Authorization: Bearer {key}"]
     if payload is not None:
-        data = json.dumps(payload).encode()
-        headers["Content-Type"] = "application/json"
-    req = Request(url, data=data, headers=headers, method="POST" if data else "GET")
-    with urlopen(req, timeout=25) as resp:
-        return json.loads(resp.read().decode())
+        cmd += ["-H", "Content-Type: application/json", "-d", json.dumps(payload)]
+    cmd.append(url)
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=35)
+    if proc.returncode != 0:
+        raise URLError(f"curl exit {proc.returncode}: {proc.stderr[:200]}")
+    return json.loads(proc.stdout)
 
 
 def ema(values: list[float], span: int) -> float:
@@ -158,6 +164,10 @@ class Bot:
             return False
         except URLError as exc:
             log(f"order {cid} network error: {exc}")
+            self._save()
+            return False
+        if accepted.get("code"):
+            log(f"order {cid} rejected: {accepted.get('code')} {accepted.get('message')}")
             self._save()
             return False
         order = accepted.get("order") or {}
