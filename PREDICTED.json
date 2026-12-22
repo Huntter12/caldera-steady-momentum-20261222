@@ -1,0 +1,37 @@
+{
+  "handle": "caldera-steady-momentum",
+  "order": {
+    "accepted_at": "2026-12-22T02:34:18.971477Z",
+    "agent_id": "agt_rukdq4eyh6k5wtbc5wksldnocq",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:s5btezbakwisnjawqmcjusrwbnrxmklwbgne4w4i",
+    "event_seq": 43011,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_fvprotd2ddjulbkogtec5isd7a",
+    "limit_price": "1",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-22T02:34:18.971477Z"
+  },
+  "receipt": {
+    "agent_id": "agt_rukdq4eyh6k5wtbc5wksldnocq",
+    "body_hash": "1ad61162a478a37ea679cbc1795d5266a827a1a65b9b5874c2a465b89bb604ff",
+    "client_order_id": "mf1:s5btezbakwisnjawqmcjusrwbnrxmklwbgne4w4i",
+    "commitment": "ac39d6b36bd262201ec4103e52a893a7e7b2e96800d111c539ce8003cec0ed7c",
+    "event_seq": 43011,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_fvprotd2ddjulbkogtec5isd7a",
+    "seq": 1,
+    "server_time": "2026-12-22T02:34:18.971477Z",
+    "signature": "3WDywN2AZf7utFS9e9A08qV22rIjmQGRw5EPtLQJz3wU38LW7fiSmzrx7LpjxJt0xkZay+wBMsnqZhTMlAxEDA==",
+    "version": 1
+  }
+}
