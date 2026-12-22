@@ -84,7 +84,12 @@ def http_json(url: str, key: str | None = None, payload: dict | None = None) -> 
     if payload is not None:
         cmd += ["-H", "Content-Type: application/json", "-d", json.dumps(payload)]
     cmd.append(url)
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=35)
+    # Via bash: direct python->curl also stalls at this egress proxy,
+    # python->bash->curl passes (all three verified 2026-12-22).
+    import shlex
+
+    proc = subprocess.run(["bash", "-c", shlex.join(cmd)],
+                          capture_output=True, text=True, timeout=35)
     if proc.returncode != 0:
         raise URLError(f"curl exit {proc.returncode}: {proc.stderr[:200]}")
     return json.loads(proc.stdout)
